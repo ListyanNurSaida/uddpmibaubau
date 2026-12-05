@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Layanan Donor Darah 24 Jam">
+  <!-- Lingkaran panah 24 jam luar -->
+  <path
+    d="M 134 39 A 82 82 0 1 1 112 38"
+    fill="none"
+    stroke="#E31E24"
+    stroke-width="20"
+    stroke-linecap="butt"
+  />
+  <!-- Bayangan lipatan di pangkal kepala panah -->
+  <path
+    d="M 129 29 L 146 39 L 130 50 Z"
+    fill="#A30D12"
+  />
+  <!-- Garis pita putih di dalam lingkaran panah -->
+  <path
+    d="M 186 73 A 82 82 0 0 1 202 120"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="9"
+    stroke-linecap="butt"
+  />
+  <path
+    d="M 183 173 A 82 82 0 1 1 118 38"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+  <!-- Kepala panah merah + aksen putih -->
+  <polygon points="109,18 141,38 109,59 113,38" fill="#E31E24" />
+  <polygon points="113,28 130,38 113,48" fill="#FFFFFF" />
+
+  <!-- Tetes darah dua sisi di tengah -->
+  <path
+    d="M 120 48 C 120 48 80 103 80 135 A 40 40 0 0 0 120 175 Z"
+    fill="#E31E24"
+  />
+  <path
+    d="M 120 48 C 120 48 160 103 160 135 A 40 40 0 0 1 120 175 Z"
+    fill="#BE1319"
+  />
+  <!-- Kilau lembut kanan bawah tetes darah -->
+  <path
+    d="M 149 138 A 30 30 0 0 1 128 165"
+    fill="none"
+    stroke="#F87171"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    opacity="0.55"
+  />
+
+  <!-- Tanda palang (+) putih -->
+  <rect x="114.5" y="136" width="11" height="28" rx="1.5" fill="#FFFFFF" />
+  <rect x="106" y="144.5" width="28" height="11" rx="1.5" fill="#FFFFFF" />
+
+  <!-- Teks tebal 24 JAM dengan garis tepi putih -->
+  <text
+    x="120"
+    y="124"
+    text-anchor="middle"
+    font-family="'Arial Black', 'Segoe UI', system-ui, -apple-system, sans-serif"
+    font-weight="900"
+    font-size="37"
+    letter-spacing="-0.5"
+    fill="#C8141A"
+    stroke="#FFFFFF"
+    stroke-width="8"
+    stroke-linejoin="round"
+    paint-order="stroke fill"
+  >24 JAM</text>
+</svg>

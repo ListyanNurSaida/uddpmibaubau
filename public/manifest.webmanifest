@@ -1,0 +1,10 @@
+{
+    "name": "SIMUDD PMI Baubau",
+    "short_name": "SIMUDD",
+    "start_url": "/dashboard",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#D32F2F",
+    "icons": [{ "src": "/favicon.ico", "sizes": "any" }]
+}

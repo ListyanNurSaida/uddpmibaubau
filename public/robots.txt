@@ -1,0 +1,23 @@
+User-agent: *
+Disallow: /dashboard
+Disallow: /settings
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /portal
+Disallow: /requests
+Disallow: /communications
+Disallow: /donors
+Disallow: /donations
+Disallow: /lab
+Disallow: /stock
+Disallow: /employees
+Disallow: /attendance
+Disallow: /access
+Disallow: /permintaan-darah/terkirim
+Disallow: /permintaan-darah/status
+
+# Peta situs dibuat otomatis di /sitemap.xml.
+# Setelah domain produksi ditetapkan, tambahkan baris berikut (URL absolut):
+# Sitemap: https://domain-resmi-anda/sitemap.xml

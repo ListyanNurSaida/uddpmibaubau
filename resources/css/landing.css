@@ -1,0 +1,167 @@
+/*
+ * Stylesheet landing page publik (Blade).
+ * Dipisah dari app.css (dashboard Inertia) agar bundle publik tetap kecil.
+ * Sumber kelas dibatasi ke view publik saja.
+ */
+@import 'tailwindcss' source(none);
+
+@source '../views/components/layouts/public.blade.php';
+@source '../views/public';
+@source '../views/components/public';
+@source '../js/landing.ts';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --color-pmi-red: #d32f2f;
+    --color-pmi-red-hover: #b71c1c;
+    --color-pmi-tint: #ffebee;
+
+    --color-surface: #f8fafc;
+    --color-navy: #0f172a;
+    --color-heading: #1e293b;
+    --color-body: #475569;
+    --color-divider: #e2e8f0;
+
+    --color-stock-safe: #16a34a;
+    --color-stock-safe-bg: #dcfce7;
+    --color-stock-low: #d97706;
+    --color-stock-low-bg: #fef3c7;
+    --color-stock-critical: #dc2626;
+    --color-stock-critical-bg: #fee2e2;
+
+    --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    --shadow-float: 0 10px 30px -5px rgba(15, 23, 42, 0.12);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        ::before,
+        ::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+    }
+
+    body {
+        @apply bg-surface text-body font-sans text-base leading-[1.6] antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply text-heading;
+    }
+
+    :focus-visible {
+        @apply outline-pmi-red outline-2 outline-offset-2;
+    }
+}
+
+@utility container-public {
+    @apply mx-auto w-full max-w-[1280px] px-4 md:px-6;
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-200 ease-in-out;
+}
+
+@utility btn-primary {
+    @apply btn bg-pmi-red hover:bg-pmi-red-hover text-white shadow-lg shadow-red-900/20;
+}
+
+@utility btn-outline-light {
+    @apply btn hover:text-heading border border-white/80 text-white hover:bg-white;
+}
+
+@utility card {
+    @apply shadow-card rounded-2xl bg-white;
+}
+
+@utility section-title {
+    @apply text-2xl leading-[1.3] font-bold md:text-[32px];
+}
+
+@utility form-field {
+    @apply border-divider text-heading focus:border-pmi-red focus:ring-pmi-red/20 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm focus:ring-2 focus:outline-none;
+}
+
+@utility form-label {
+    @apply text-heading mb-1.5 block text-sm font-medium;
+}
+
+@utility badge-sample {
+    @apply rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-amber-800 uppercase;
+}
+
+@layer components {
+    /* Header: transparan di atas hero, putih solid setelah scroll. */
+    .site-header {
+        @apply text-white backdrop-blur-[8px] transition-all duration-200 ease-in-out;
+        background-color: rgba(15, 23, 42, 0.2);
+    }
+
+    .site-header[data-scrolled='true'] {
+        @apply text-heading bg-white shadow-md backdrop-blur-none;
+    }
+
+    .site-header .nav-link {
+        @apply rounded-md px-3 py-2 text-sm font-medium opacity-90 transition-all duration-200 hover:opacity-100;
+    }
+
+    .site-header[data-scrolled='true'] .nav-link {
+        @apply hover:text-pmi-red;
+    }
+
+    .site-header .nav-link[aria-current='page'] {
+        @apply font-semibold underline decoration-2 underline-offset-8 opacity-100;
+    }
+
+    .site-header[data-scrolled='true'] .nav-link[aria-current='page'] {
+        @apply text-pmi-red;
+    }
+
+    .site-header .header-cta {
+        @apply text-pmi-red bg-white;
+    }
+
+    .site-header[data-scrolled='true'] .header-cta {
+        @apply bg-pmi-red text-white;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.55) 60%, rgba(15, 23, 42, 0.2) 100%);
+    }
+
+    .hero-fallback {
+        background:
+            radial-gradient(circle at 80% 30%, rgba(211, 47, 47, 0.55), transparent 45%),
+            radial-gradient(circle at 65% 85%, rgba(183, 28, 28, 0.4), transparent 40%), linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    }
+
+    .stock-tile[data-level='safe'] {
+        @apply bg-stock-safe-bg text-stock-safe;
+    }
+
+    .stock-tile[data-level='low'] {
+        @apply bg-stock-low-bg text-stock-low;
+    }
+
+    .stock-tile[data-level='critical'] {
+        @apply bg-stock-critical-bg text-stock-critical;
+    }
+
+    .stock-tile[data-level='available'] {
+        @apply bg-slate-100 text-slate-700;
+    }
+}

@@ -1,0 +1,3 @@
+## 1. Aturan proyek view
+Gunakan laravel inertia react tailwindcss versi terbaru untuk dashboard, dan gunakan blade view untuk landingpage agar optimal sisi SEO dan usahakan optimasi semua assets untuk membuat landingpage yang cepat diakses dan SEO yang baik.
+Starter kit laravel inerta react sudah terpasang, tinggal sesuaikan semua tema dan desain sesuai dengan rancangan dan design.md yang kita punya.
